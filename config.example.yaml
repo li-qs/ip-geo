@@ -1,0 +1,9 @@
+server:
+  port: 8080
+
+download:
+  token: "YOUR_TOKEN_HERE"
+  ipv4_code: "DB5LITEBIN"
+  ipv6_code: "DB5LITEBINIPV6"
+  ipv4_path: "./data/IP2LOCATION-LITE-DB5.BIN"
+  ipv6_path: "./data/IP2LOCATION-LITE-DB5.IPV6.BIN"

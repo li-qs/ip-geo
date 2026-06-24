@@ -1,0 +1,15 @@
+# Binary
+/ipgeo
+*.exe
+
+# Data
+/data/
+
+# Config (contains token)
+/config.yaml
+
+# IDE
+.idea/
+.vscode/
+
+.DS_Store
