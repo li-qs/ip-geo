@@ -1,5 +1,6 @@
 # Binary
 /ipgeo
+/build
 *.exe
 
 # Data
