@@ -11,10 +11,6 @@ type IPResponse struct {
 	CountryCode string  `json:"country_code"`
 	Region      string  `json:"region"`
 	City        string  `json:"city"`
-	ISP         string  `json:"isp"`
-	Latitude    float64 `json:"latitude"`
-	Longitude   float64 `json:"longitude"`
-	Timezone    string  `json:"timezone"`
 }
 
 func (m *DBManager) HandleQuery(w http.ResponseWriter, r *http.Request) {
@@ -36,10 +32,6 @@ func (m *DBManager) HandleQuery(w http.ResponseWriter, r *http.Request) {
 		Country:     result.Country_long,
 		Region:      result.Region,
 		City:        result.City,
-		ISP:         result.Isp,
-		Latitude:    float64(result.Latitude),
-		Longitude:   float64(result.Longitude),
-		Timezone:    result.Timezone,
 	}
 
 	writeJSON(w, http.StatusOK, resp)
