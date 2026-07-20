@@ -15,6 +15,15 @@ type IPResponse struct {
 
 func (m *DBManager) HandleQuery(w http.ResponseWriter, r *http.Request) {
 	ip := r.URL.Query().Get("ip")
+
+	if ip == "" {
+		ip = r.Header.Get("X-Real-IP")
+	}
+
+	if ip == "" {
+		ip = r.Header.Get("x-real-ip")
+	}
+
 	if ip == "" {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "missing ip parameter"})
 		return
