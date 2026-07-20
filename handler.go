@@ -2,18 +2,23 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
+	"time"
 )
 
 type IPResponse struct {
-	IP          string  `json:"ip"`
-	Country     string  `json:"country"`
-	CountryCode string  `json:"country_code"`
-	Region      string  `json:"region"`
-	City        string  `json:"city"`
+	IP          string `json:"ip"`
+	Country     string `json:"country"`
+	CountryCode string `json:"country_code"`
+	Region      string `json:"region"`
+	City        string `json:"city"`
+	Spend       string `json:"spend"`
 }
 
 func (m *DBManager) HandleQuery(w http.ResponseWriter, r *http.Request) {
+	startT := time.Now()
+
 	ip := r.URL.Query().Get("ip")
 
 	if ip == "" {
@@ -42,6 +47,8 @@ func (m *DBManager) HandleQuery(w http.ResponseWriter, r *http.Request) {
 		Region:      result.Region,
 		City:        result.City,
 	}
+
+	resp.Spend = fmt.Sprintf("%.3f ms", float64(time.Since(startT))/float64(time.Millisecond))
 
 	writeJSON(w, http.StatusOK, resp)
 }
